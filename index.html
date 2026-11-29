@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Hit Machar — Endless Shooter</title>
+<title>BOLTU MOSHA — Endless Shooter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -16,6 +16,8 @@ font-family:'Comic Sans MS','Chalkboard SE','Segoe UI',cursive,sans-serif}
 #wrap{position:relative;width:100vw;height:100vh;height:100dvh;max-width:100vw;
 background:#ffffff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;transform:translateZ(0);
 cursor:crosshair}
+#menu, #menu button{cursor:none}
+#menuCursor{position:fixed;left:0;top:0;width:54px;height:auto;pointer-events:none;z-index:30;transform:translate(-50%,-50%);display:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.22))}
 :fullscreen #wrap,:-webkit-full-screen #wrap{width:100vw;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:5;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));gap:2dvh}
@@ -43,17 +45,59 @@ cursor:crosshair}
   width:100%;
 }
 .menu-action-group{
-  margin-top:clamp(6px,1.2dvh,16px);
-  margin-bottom:clamp(12px,2dvh,24px);
+  margin-top:clamp(4px,1dvh,12px);
+  margin-bottom:clamp(10px,1.8dvh,20px);
   display:flex;
   flex-direction:column;
   align-items:center;
+  gap:clamp(10px,1.8dvh,18px);
+}
+.speed-box{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(6px,1dvh,10px);
+}
+.speed-label{
+  font-family:'Bangers',cursive;
+  font-size:clamp(13px,2dvh,18px);
+  letter-spacing:2px;
+  color:#0f172a;
+}
+.speed-group{
+  display:flex;
+  gap:clamp(6px,1.4vw,12px);
+  background:#f1f5f9;
+  border:2.5px solid #111;
+  border-radius:99px;
+  padding:4px;
+  box-shadow:0 4px 0 #111;
+}
+.spd-btn{
+  cursor:pointer;
+  border:none;
+  border-radius:99px;
+  padding:clamp(6px,1dvh,10px) clamp(12px,2.8vw,22px);
+  font-family:'Bangers',cursive;
+  font-size:clamp(13px,2dvh,18px);
+  letter-spacing:1.2px;
+  background:transparent;
+  color:#334155;
+  transition:transform .08s,background .15s,color .15s;
+}
+.spd-btn:active{transform:scale(0.95)}
+.spd-btn.active{
+  background:#ffd23f;
+  color:#111;
+  box-shadow:0 2px 0 #cfa400;
 }
 #charWrap{position:relative;width:min(50vw,33dvh,320px);aspect-ratio:1/1}
-#menuChar{position:absolute;inset:0;will-change:background-position;
-background-image:url('./assets/menu_character.webp');
-background-size:300% 200%;background-position:0% 0%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
-#bubble{position:absolute;top:10%;width:max-content;max-width:clamp(120px,38vw,230px);background:#fff;border:3px solid #111;border-radius:16px;
+#stickBody{position:absolute;inset:0;width:100%;height:100%;z-index:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.15));pointer-events:none}
+#menuChar{position:absolute;top:2%;left:32%;width:36%;height:39%;z-index:2;will-change:background-image,transform;
+transform-origin:50% 90%;
+background-image:url('./assets/face_1.png');
+background-size:contain;background-repeat:no-repeat;background-position:bottom center;filter:drop-shadow(0 4px 6px rgba(0,0,0,.16));transition:transform .9s ease-in-out}
+#bubble{position:absolute;top:10%;z-index:3;width:max-content;max-width:clamp(120px,38vw,230px);background:#fff;border:3px solid #111;border-radius:16px;
 padding:clamp(6px,1.1dvh,12px) clamp(10px,1.5dvh,16px);font-family:'Bangers',cursive;font-size:clamp(11px,min(2.1dvh,3vw),20px);letter-spacing:1px;line-height:1.25;
 color:#111;text-align:center;box-shadow:4px 4px 0 #ffd23f;pointer-events:none}
 #bubble:after{content:"";position:absolute;top:50%;margin-top:-8px;width:14px;height:14px;background:#fff;transform:rotate(45deg)}
@@ -155,7 +199,7 @@ box-shadow:0 4px 14px rgba(0,0,0,0.06)}
   </button>
   <div id="load">
     <div class="load-logo">
-      <h2>HIT MACHAR</h2>
+      <h2>BOLTU MOSHA</h2>
       <div class="load-sub">LOADING GAME...</div>
     </div>
     <div id="bar"><div id="fill"></div></div>
@@ -165,15 +209,38 @@ box-shadow:0 4px 14px rgba(0,0,0,0.06)}
     <!-- Hero Branding -->
     <div class="menu-hero-group">
       <div id="charWrap">
+        <svg id="stickBody" viewBox="0 0 200 200" aria-hidden="true">
+          <g stroke="#111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <line x1="100" y1="74" x2="100" y2="140"/>
+            <path d="M100 78 Q84 104 82 134"/>
+            <path d="M100 78 Q116 104 118 134"/>
+            <line x1="100" y1="140" x2="86" y2="188"/>
+            <line x1="100" y1="140" x2="114" y2="188"/>
+          </g>
+          <g fill="#111">
+            <ellipse cx="81" cy="137" rx="4.5" ry="6" transform="rotate(8 81 137)"/>
+            <ellipse cx="119" cy="137" rx="4.5" ry="6" transform="rotate(-8 119 137)"/>
+            <ellipse cx="80" cy="189" rx="9" ry="4" transform="rotate(-6 80 189)"/>
+            <ellipse cx="120" cy="189" rx="9" ry="4" transform="rotate(6 120 189)"/>
+          </g>
+        </svg>
         <div id="menuChar"></div>
         <div id="bubble" class="right"></div>
       </div>
-      <h1>HIT MACHAR</h1>
+      <h1>BOLTU MOSHA</h1>
       <div class="tag">ENDLESS STICK SHOOTER</div>
     </div>
 
-    <!-- Action Play Button -->
+    <!-- Action Play Button & Speed Selector -->
     <div class="menu-action-group">
+      <div class="speed-box">
+        <div class="speed-label">MOSQUITO SPEED</div>
+        <div class="speed-group" role="group" aria-label="Mosquito Speed">
+          <button type="button" class="spd-btn" data-speed="slow">🐢 SLOW</button>
+          <button type="button" class="spd-btn active" data-speed="medium">🦟 MEDIUM</button>
+          <button type="button" class="spd-btn" data-speed="high">⚡ HIGH</button>
+        </div>
+      </div>
       <button id="play" class="btn yellow">▶ PLAY</button>
     </div>
 
@@ -198,6 +265,7 @@ box-shadow:0 4px 14px rgba(0,0,0,0.06)}
     </div>
   </div>
 </div>
+<img id="menuCursor" src="./assets/cursor.png" alt="">
 
 <script>
 (()=>{
@@ -213,8 +281,11 @@ const O={x:CONFIG.LASER_X,y:CONFIG.LASER_Y};
 
 const URLS={
   bed:'./assets/bed_sprite.webp',
+  bedHead:'./assets/bed_head.png',
   enemy:'./assets/machar_sprite.webp',
-  menu:'./assets/menu_character.webp',
+  face1:'./assets/face_1.png',
+  face2:'./assets/face_2.png',
+  face3:'./assets/face_3.png',
   mafi:'./assets/machar_mafi.webp'
 };
 const AUDIO_URLS={
@@ -232,6 +303,35 @@ const bgCache=document.createElement('canvas');
 bgCache.width=720;bgCache.height=1280;
 const bgCtx=bgCache.getContext('2d',{alpha:false});
 let cachedBedFrame=-1;
+let bedHeadBox=null;
+let headTilt=-0.30;
+
+function getBedHeadBox(){
+  if(bedHeadBox)return bedHeadBox;
+  const x0=120,y0=740,w=240,h=280;
+  const img=bgCtx.getImageData(x0,y0,w,h).data;
+  let minX=w,minY=h,maxX=0,maxY=0,count=0;
+  for(let y=0;y<h;y++){
+    for(let x=0;x<w;x++){
+      const i=(y*w+x)*4;
+      const r=img[i],g=img[i+1],b=img[i+2];
+      if(r>b+22 && r>g+5){
+        if(x<minX)minX=x;
+        if(y<minY)minY=y;
+        if(x>maxX)maxX=x;
+        if(y>maxY)maxY=y;
+        count++;
+      }
+    }
+  }
+  if(count<50)return null;
+  bedHeadBox={
+    minX:x0+minX,minY:y0+minY,maxX:x0+maxX,maxY:y0+maxY,
+    cx:x0+(minX+maxX)/2,cy:y0+(minY+maxY)/2,
+    w:maxX-minX,h:maxY-minY
+  };
+  return bedHeadBox;
+}
 
 const AudioCtx=window.AudioContext||window.webkitAudioContext;
 let ac=AudioCtx?new AudioCtx():null;
@@ -327,22 +427,26 @@ function enterMenu(){
 }
 loadAssets(enterMenu);
 
-const mp=['0% 0%','50% 0%','100% 0%','0% 100%','50% 100%','100% 100%'];let mi=0;
-setInterval(()=>{if(state==='menu'){mi=(mi+1)%6;$('menuChar').style.backgroundPosition=mp[mi];}},333);
-
-const LINES=["Tumhari Maa ka bharosaaaa!","Rishty mein ham tumhary baap ha","i'm master cuter",
-"hila hila ky maar dogaaaa!","amitab mera naam hilana mera kaam!","aaaaaagg!",
-"hilao tension door bhagaooo!"];
+const MENU_FACES=[
+  {src:'./assets/face_1.png',rot:'rotate(-18deg)'},
+  {src:'./assets/face_2.png',rot:'rotate(16deg)'},
+  {src:'./assets/face_3.png',rot:'rotate(-14deg)'}
+];let mi=0;
+const LINES=["১৮টা ভইরা দিছি পুরা","শুনলাম ওর মেয়ে নাকি ডিসেম্বরে আইবো, আমি কিন্তু এখনো মরি নাই।","মরার আগে অপূর্ণ কাজ পূর্ণ কইরা লয়, কী কও তোমরা?"];
 let li=0;
-function say(){
+function updateMenuCharAndSay(){
+  const mc=$('menuChar');
+  mc.style.backgroundImage='url("'+MENU_FACES[mi].src+'")';
+  mc.style.transform=MENU_FACES[mi].rot;
+  mi=(mi+1)%MENU_FACES.length;
   bubble.textContent=LINES[li];
   bubble.classList.remove('left','right');
   bubble.classList.add(li%2===0?'right':'left');
   li=(li+1)%LINES.length;
   bubble.style.animation='none';void bubble.offsetWidth;bubble.style.animation='';
 }
-say();
-setInterval(()=>{if(state==='menu')say();},2400);
+updateMenuCharAndSay();
+setInterval(()=>{if(state==='menu')updateMenuCharAndSay();},2400);
 
 let macharVoiceNode=null;
 let pauseElapsedAudio=0;
@@ -411,6 +515,18 @@ const V_W=1080,V_H=1920;
 let virtW=V_W,virtH=V_H,bedXOffset=0,bedYOffset=0;
 let state='loading', score=0;
 try{score=+localStorage.getItem('hitmachar_total')||0}catch(e){}
+const SPEED_CFG={slow:0.6,medium:1.0,high:1.75};
+let speedMode='medium';
+try{const savedSpd=localStorage.getItem('hitmachar_speed');if(SPEED_CFG[savedSpd])speedMode=savedSpd;}catch(e){}
+const spdBtns=document.querySelectorAll('.spd-btn');
+function setSpeed(mode){
+  if(!SPEED_CFG[mode])return;
+  speedMode=mode;
+  try{localStorage.setItem('hitmachar_speed',mode);}catch(e){}
+  spdBtns.forEach(b=>b.classList.toggle('active',b.dataset.speed===mode));
+}
+spdBtns.forEach(b=>b.addEventListener('click',()=>setSpeed(b.dataset.speed)));
+setSpeed(speedMode);
 let enemy=null,spawnAt=0,playStartClock=0,shake=0,time=0;
 let lasers=[],parts=[],waves=[],pops=[];
 let aiming=false,pid=null,aim={x:540,y:600};
@@ -421,6 +537,8 @@ function setHud(v){
   pauseBtn.classList.toggle('on',v);
   const fsBtn = $('fsBtn');
   if(fsBtn) fsBtn.classList.toggle('on',v);
+  const mc=$('menuCursor');
+  if(mc&&v)mc.style.display='none';
 }
 
 function updateLayout(){
@@ -703,6 +821,8 @@ wrap.addEventListener('pointerenter', e => {
 wrap.addEventListener('pointerleave', e => {
   if (e.pointerType === 'mouse') {
     isHoveringMouse = false;
+    const mc=$('menuCursor');
+    if(mc)mc.style.display='none';
   }
 });
 
@@ -713,6 +833,16 @@ wrap.addEventListener('pointerdown', e => {
 });
 
 window.addEventListener('pointermove', e => {
+  const mc=$('menuCursor');
+  if (mc) {
+    if (state==='menu' && e.pointerType==='mouse') {
+      mc.style.display='block';
+      mc.style.left=e.clientX+'px';
+      mc.style.top=e.clientY+'px';
+    } else {
+      mc.style.display='none';
+    }
+  }
   if (e.pointerType === 'mouse') {
     isHoveringMouse = true;
     setAim(e);
@@ -796,19 +926,22 @@ function update(dt){
 
     const startX=cfg.dir===1?enemy.offLeftX:enemy.offRightX;
     const endX=cfg.dir===1?enemy.offRightX:enemy.offLeftX;
+    const spdMult=SPEED_CFG[speedMode]||1.0;
+    const moveDur=(cfg.moveEnd-cfg.moveStart)/spdMult;
 
     if(elapsed<cfg.moveStart){
       enemy.x=startX;
-    }else if(elapsed<=cfg.moveEnd){
-      const prog=(elapsed-cfg.moveStart)/(cfg.moveEnd-cfg.moveStart);
+    }else if(elapsed<=cfg.moveStart+moveDur){
+      const prog=(elapsed-cfg.moveStart)/moveDur;
       enemy.x=startX+(endX-startX)*prog;
     }else{
       enemy.x=endX;
     }
 
+    const bobT=time*Math.sqrt(spdMult);
     enemy.y=enemy.baseY
-      +Math.sin(time*enemy.freq+enemy.phase)*enemy.amp
-      +Math.sin(time*enemy.freq2+enemy.phase2)*enemy.amp2;
+      +Math.sin(bobT*enemy.freq+enemy.phase)*enemy.amp
+      +Math.sin(bobT*enemy.freq2+enemy.phase2)*enemy.amp2;
   }else if(nowClock>=spawnAt){
     spawnEnemy(nowClock);
   }
@@ -829,8 +962,56 @@ function draw(){
   if(cachedBedFrame!==f){
     cachedBedFrame=f;
     bgCtx.drawImage(imgs.bed,(f%4)*bw,((f/4)|0)*bh,bw,bh,0,0,bgCache.width,bgCache.height);
+    if(imgs.bedHead){
+      const box=getBedHeadBox();
+      if(box){
+        const pad=6;
+        const rx=Math.max(0,Math.floor(box.minX-pad));
+        const ry=Math.max(0,Math.floor(box.minY-pad));
+        const rw=Math.min(bgCache.width-rx,Math.ceil(box.w+pad*2));
+        const rh=Math.min(bgCache.height-ry,Math.ceil(box.h+pad*2));
+        const id=bgCtx.getImageData(rx,ry,rw,rh);
+        const d=id.data;
+        const isSkin=i=>d[i]>d[i+2]+18 && d[i]>d[i+1]+3;
+        for(let y=0;y<rh;y++){
+          let lastR=80,lastG=80,lastB=80;
+          for(let x=0;x<rw;x++){
+            const i=(y*rw+x)*4;
+            if(!isSkin(i)){lastR=d[i];lastG=d[i+1];lastB=d[i+2];break;}
+          }
+          for(let x=0;x<rw;x++){
+            const i=(y*rw+x)*4;
+            if(isSkin(i)){d[i]=lastR;d[i+1]=lastG;d[i+2]=lastB;}
+            else{lastR=d[i];lastG=d[i+1];lastB=d[i+2];}
+          }
+        }
+        bgCtx.putImageData(id,rx,ry);
+      }
+    }
   }
   ctx.drawImage(bgCache,bedXOffset,bedYOffset,V_W,V_H);
+
+  if(imgs.bedHead){
+    const box=getBedHeadBox();
+    if(box){
+      const sx=V_W/bgCache.width, sy=V_H/bgCache.height;
+      const hx=bedXOffset+box.cx*sx;
+      const hy=bedYOffset+box.cy*sy;
+      const dx=aim.x-hx, dy=aim.y-hy;
+      const dir=dx>=0?-1:1;
+      const rawAng=Math.atan2(dy,Math.max(40,Math.abs(dx)));
+      const targetTilt=Math.max(-0.55,Math.min(0.45,-rawAng*0.55-0.12));
+      headTilt+=(targetTilt-headTilt)*0.22;
+      const drawW=box.w*1.12*sx;
+      const drawH=drawW*(imgs.bedHead.height/imgs.bedHead.width);
+      ctx.save();
+      ctx.translate(hx,hy);
+      ctx.scale(dir,1);
+      ctx.rotate(headTilt);
+      ctx.drawImage(imgs.bedHead,-drawW/2,-drawH/2,drawW,drawH);
+      ctx.restore();
+    }
+  }
 
   if(CONFIG.SHOW_ORIGIN){
     ctx.strokeStyle='#ff0000';ctx.lineWidth=5;
@@ -937,7 +1118,7 @@ function draw(){
     ctx.fillStyle='#0f172a';
     ctx.fillText('🔥 RELEASE = FIRE',virtW/2,midY+gap/2);
 
-    ctx.restore();
+     ctx.restore();
   }
 }
 
