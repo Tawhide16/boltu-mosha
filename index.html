@@ -153,6 +153,89 @@ transition:transform .06s,box-shadow .06s}
   gap:6px;
   z-index:6;
 }
+#menuTv{
+  position:absolute;
+  bottom:max(14px,2.2dvh);
+  left:max(14px,3%);
+  width:clamp(140px,24vw,240px);
+  background:#1e293b;
+  border:3px solid #111;
+  border-radius:14px;
+  padding:8px 8px 6px;
+  box-shadow:5px 5px 0 #ffd23f,0 10px 20px rgba(0,0,0,.22);
+  z-index:6;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+#menuTv::before,#menuTv::after{
+  content:"";
+  position:absolute;
+  top:-18px;
+  width:3px;
+  height:18px;
+  background:#111;
+  border-radius:2px;
+}
+#menuTv::before{left:36%;transform:rotate(-28deg);transform-origin:bottom center}
+#menuTv::after{right:36%;transform:rotate(28deg);transform-origin:bottom center}
+.tv-screen{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  background:#000;
+  border:2px solid #0f172a;
+  border-radius:8px;
+  overflow:hidden;
+}
+.tv-screen video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.tv-live{
+  position:absolute;
+  top:5px;
+  left:6px;
+  background:#ff3b30;
+  color:#fff;
+  font-family:'Bangers',cursive;
+  font-size:10px;
+  letter-spacing:1px;
+  padding:1px 6px;
+  border-radius:4px;
+  border:1.5px solid #111;
+  pointer-events:none;
+}
+.tv-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding:0 2px;
+}
+.tv-title{
+  font-family:'Bangers',cursive;
+  font-size:clamp(11px,1.5dvh,14px);
+  letter-spacing:1.2px;
+  color:#ffd23f;
+}
+#tvMuteBtn{
+  cursor:none;
+  border:1.5px solid #111;
+  background:#ffd23f;
+  color:#111;
+  font-family:'Bangers',cursive;
+  font-size:clamp(10px,1.4dvh,13px);
+  letter-spacing:0.8px;
+  padding:2px 8px;
+  border-radius:99px;
+  line-height:1.2;
+}
+@media (max-width:600px){
+  #menuTv{width:clamp(124px,34vw,165px);padding:6px 6px 5px;bottom:max(10px,1.5dvh);left:max(10px,2.5%)}
+}
 .author-dash{
   font-style:normal;
   font-weight:900;
@@ -244,9 +327,21 @@ box-shadow:0 4px 14px rgba(0,0,0,0.06)}
       <button id="play" class="btn yellow">▶ PLAY</button>
     </div>
 
+    <!-- Retro TV Player -->
+    <div id="menuTv">
+      <div class="tv-screen">
+        <video id="menuTvVideo" src="./assets/%E0%A6%86%E0%A6%9B%E0%A7%87%20%E0%A6%86%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%E0%A7%80%20%E0%A6%B2%E0%A7%80%E0%A6%97%20%E0%A6%96%E0%A7%81%E0%A6%B6%E0%A6%BF%20%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20_%20Bangladesh%20Awami%20League%20_%20New%20Songs%20Video%202025%20_%20%23politics%20%23music.mp4" loop playsinline preload="auto"></video>
+        <span class="tv-live">● TV</span>
+      </div>
+      <div class="tv-bar">
+        <span class="tv-title">BOLTU TV</span>
+        <button type="button" id="tvMuteBtn">🔊 SOUND ON</button>
+      </div>
+    </div>
+
     <!-- Author Byline -->
     <div id="startScreenCredit">
-      <span class="author-dash">—</span><span class="author-book-name">Sumit Kumar</span>
+      <span class="author-dash">—</span><span class="author-book-name">Tawhide Hasan Bejoy</span>
     </div>
   </div>
   <div id="pauseOv" class="ov hidden">
@@ -424,8 +519,53 @@ function enterMenu(){
   if(menuOv) menuOv.classList.remove('hidden');
   setHud(false);
   state='menu';
+  startMenuTv();
 }
 loadAssets(enterMenu);
+
+const tvVideo=$('menuTvVideo');
+const tvMuteBtn=$('tvMuteBtn');
+let tvUserMuted=false;
+function syncTvBtn(){
+  if(!tvMuteBtn||!tvVideo)return;
+  tvMuteBtn.textContent=tvVideo.muted?'🔇 TAP SOUND':'🔊 SOUND ON';
+}
+function startMenuTv(){
+  if(!tvVideo)return;
+  tvVideo.muted=tvUserMuted;
+  const p=tvVideo.play();
+  if(p&&p.catch){
+    p.catch(()=>{
+      tvVideo.muted=true;
+      syncTvBtn();
+      tvVideo.play().catch(()=>{});
+    });
+  }
+  syncTvBtn();
+}
+function stopMenuTv(){
+  if(!tvVideo)return;
+  tvVideo.pause();
+}
+if(tvMuteBtn){
+  tvMuteBtn.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(!tvVideo)return;
+    tvUserMuted=!tvVideo.muted;
+    tvVideo.muted=tvUserMuted;
+    if(!tvVideo.muted&&tvVideo.paused)tvVideo.play().catch(()=>{});
+    syncTvBtn();
+  });
+}
+function unlockTvAudio(){
+  if(state==='menu'&&tvVideo&&tvVideo.muted&&!tvUserMuted){
+    tvVideo.muted=false;
+    if(tvVideo.paused)tvVideo.play().catch(()=>{});
+    syncTvBtn();
+  }
+}
+window.addEventListener('pointerdown',unlockTvAudio,{passive:true});
+window.addEventListener('keydown',unlockTvAudio,{passive:true});
 
 const MENU_FACES=[
   {src:'./assets/face_1.png',rot:'rotate(-18deg)'},
@@ -716,9 +856,11 @@ function goMenu(){
   enemy=null;lasers=[];parts=[];waves=[];pops=[];aiming=false;
   menuOv.classList.remove('hidden');setHud(false);state='menu';
   sfx.resume();
+  startMenuTv();
 }
 function startGame(){
   if(!imgs.bed||!imgs.enemy)return;
+  stopMenuTv();
   sfx.unlock();
   sfx.stopMachar();
   const nowClock=getGameClock();
