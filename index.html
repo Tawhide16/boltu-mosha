@@ -153,88 +153,138 @@ transition:transform .06s,box-shadow .06s}
   gap:6px;
   z-index:6;
 }
-#menuTv{
+.retro-tv{
   position:absolute;
-  bottom:max(14px,2.2dvh);
-  left:max(14px,3%);
-  width:clamp(140px,24vw,240px);
-  background:#1e293b;
-  border:3px solid #111;
-  border-radius:14px;
-  padding:8px 8px 6px;
-  box-shadow:5px 5px 0 #ffd23f,0 10px 20px rgba(0,0,0,.22);
+  width:clamp(124px,19vw,230px);
+  aspect-ratio:656/433;
   z-index:6;
-  display:flex;
-  flex-direction:column;
-  gap:5px;
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,.22));
+  pointer-events:none;
 }
-#menuTv::before,#menuTv::after{
-  content:"";
+.retro-tv.tv-tl{top:max(14px,2.5dvh);left:max(12px,2.5%);transform:rotate(-2deg)}
+.retro-tv.tv-tr{top:max(14px,2.5dvh);right:max(12px,2.5%);transform:rotate(2deg)}
+.retro-tv.tv-bl{bottom:max(14px,2.2dvh);left:max(12px,2.5%);transform:rotate(1.5deg);pointer-events:auto}
+.retro-tv.tv-br{bottom:max(56px,7.5dvh);right:max(12px,2.5%);transform:rotate(-1.5deg)}
+.retro-tv-screen{
   position:absolute;
-  top:-18px;
-  width:3px;
-  height:18px;
-  background:#111;
-  border-radius:2px;
-}
-#menuTv::before{left:36%;transform:rotate(-28deg);transform-origin:bottom center}
-#menuTv::after{right:36%;transform:rotate(28deg);transform-origin:bottom center}
-.tv-screen{
-  position:relative;
-  width:100%;
-  aspect-ratio:16/9;
+  left:9%;
+  top:10.5%;
+  width:57.5%;
+  height:68%;
   background:#000;
-  border:2px solid #0f172a;
-  border-radius:8px;
+  border-radius:10px;
   overflow:hidden;
+  z-index:1;
 }
-.tv-screen video{
+.retro-tv-screen video,.retro-tv-screen canvas{
   width:100%;
   height:100%;
   object-fit:cover;
   display:block;
 }
-.tv-live{
-  position:absolute;
-  top:5px;
-  left:6px;
-  background:#ff3b30;
-  color:#fff;
-  font-family:'Bangers',cursive;
-  font-size:10px;
-  letter-spacing:1px;
-  padding:1px 6px;
-  border-radius:4px;
-  border:1.5px solid #111;
+.retro-tv-frame{
+  position:relative;
+  width:100%;
+  height:100%;
+  display:block;
+  z-index:2;
   pointer-events:none;
 }
-.tv-bar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:6px;
-  padding:0 2px;
-}
-.tv-title{
-  font-family:'Bangers',cursive;
-  font-size:clamp(11px,1.5dvh,14px);
-  letter-spacing:1.2px;
-  color:#ffd23f;
-}
 #tvMuteBtn{
+  position:absolute;
+  right:6%;
+  bottom:-14px;
+  z-index:3;
   cursor:none;
-  border:1.5px solid #111;
+  border:2px solid #111;
   background:#ffd23f;
   color:#111;
   font-family:'Bangers',cursive;
   font-size:clamp(10px,1.4dvh,13px);
   letter-spacing:0.8px;
-  padding:2px 8px;
+  padding:2px 9px;
   border-radius:99px;
   line-height:1.2;
+  box-shadow:0 3px 0 #111;
+  pointer-events:auto;
+}
+#powerDock{
+  position:absolute;
+  bottom:max(12px,env(safe-area-inset-bottom),2dvh);
+  left:50%;
+  transform:translateX(-50%);
+  z-index:9;
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  gap:clamp(10px,3vw,26px);
+  pointer-events:none;
+}
+#powerDock.on{display:flex}
+.pw-card{
+  position:relative;
+  pointer-events:auto;
+  cursor:pointer;
+  border:none;
+  background:transparent;
+  padding:0;
+  width:clamp(68px,13vmin,112px);
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1),filter .18s,opacity .18s;
+  -webkit-tap-highlight-color:transparent;
+}
+.pw-card:active{transform:scale(0.92)}
+.pw-card img{
+  width:100%;
+  height:auto;
+  display:block;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));
+  pointer-events:none;
+}
+.pw-card.active{
+  transform:translateY(-10px) scale(1.08);
+  animation:pwPulse .85s ease-in-out infinite alternate;
+}
+.pw-card.active img{
+  filter:drop-shadow(0 0 14px #ffd23f) drop-shadow(0 6px 12px rgba(0,0,0,.45));
+}
+.pw-card.pw-freeze.active img{
+  filter:drop-shadow(0 0 14px #38bdf8) drop-shadow(0 6px 12px rgba(0,0,0,.45));
+}
+.pw-card.pw-ak47.active img{
+  filter:drop-shadow(0 0 14px #ff3b30) drop-shadow(0 6px 12px rgba(0,0,0,.45));
+}
+.pw-card.locked{opacity:.78}
+.pw-badge{
+  position:absolute;
+  top:-8px;
+  right:-6px;
+  background:#111;
+  color:#ffd23f;
+  border:2px solid #ffd23f;
+  border-radius:99px;
+  font-family:'Bangers',cursive;
+  font-size:clamp(10px,1.6vmin,14px);
+  letter-spacing:1px;
+  padding:1px 7px;
+  line-height:1.2;
+  box-shadow:0 3px 0 #000;
+  pointer-events:none;
+  opacity:0;
+  transform:scale(0.7);
+  transition:opacity .15s,transform .15s;
+}
+.pw-card.active .pw-badge,.pw-card.has-badge .pw-badge{
+  opacity:1;
+  transform:scale(1);
+}
+@keyframes pwPulse{
+  0%{transform:translateY(-8px) scale(1.06)}
+  100%{transform:translateY(-13px) scale(1.11)}
 }
 @media (max-width:600px){
-  #menuTv{width:clamp(124px,34vw,165px);padding:6px 6px 5px;bottom:max(10px,1.5dvh);left:max(10px,2.5%)}
+  .retro-tv{width:clamp(94px,25vw,130px)}
+  .retro-tv.tv-br{bottom:max(48px,6.8dvh)}
+  #tvMuteBtn{bottom:-12px;padding:1px 7px;font-size:10px}
 }
 .author-dash{
   font-style:normal;
@@ -280,6 +330,20 @@ box-shadow:0 4px 14px rgba(0,0,0,0.06)}
       <rect x="14" y="4" width="5" height="16" rx="1.5" fill="#fff"/>
     </svg>
   </button>
+  <div id="powerDock" role="group" aria-label="Power-Ups">
+    <button type="button" id="pwCage" class="pw-card pw-cage" title="Cage Catch — Trap Mosquito (15s)">
+      <img src="./assets/card_cage.png" alt="Cage Catch">
+      <span class="pw-badge" id="pwCageBadge">READY</span>
+    </button>
+    <button type="button" id="pwFreeze" class="pw-card pw-freeze" title="Mosquito Card — Freeze Mosquitoes">
+      <img src="./assets/card_mosquito.png" alt="Mosquito Card">
+      <span class="pw-badge" id="pwFreezeBadge">8s</span>
+    </button>
+    <button type="button" id="pwAk47" class="pw-card pw-ak47" title="AKKA 47 — Rapid Auto Fire">
+      <img src="./assets/card_ak47.png" alt="AKKA 47">
+      <span class="pw-badge" id="pwAk47Badge">10s</span>
+    </button>
+  </div>
   <div id="load">
     <div class="load-logo">
       <h2>BOLTU MOSHA</h2>
@@ -327,16 +391,25 @@ box-shadow:0 4px 14px rgba(0,0,0,0.06)}
       <button id="play" class="btn yellow">▶ PLAY</button>
     </div>
 
-    <!-- Retro TV Player -->
-    <div id="menuTv">
-      <div class="tv-screen">
+    <!-- Multiple Retro TVs (1 shared audio source) -->
+    <div class="retro-tv tv-bl" id="menuTv">
+      <div class="retro-tv-screen">
         <video id="menuTvVideo" src="./assets/%E0%A6%86%E0%A6%9B%E0%A7%87%20%E0%A6%86%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%E0%A7%80%20%E0%A6%B2%E0%A7%80%E0%A6%97%20%E0%A6%96%E0%A7%81%E0%A6%B6%E0%A6%BF%20%E0%A6%B8%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20_%20Bangladesh%20Awami%20League%20_%20New%20Songs%20Video%202025%20_%20%23politics%20%23music.mp4" loop playsinline preload="auto"></video>
-        <span class="tv-live">● TV</span>
       </div>
-      <div class="tv-bar">
-        <span class="tv-title">BOLTU TV</span>
-        <button type="button" id="tvMuteBtn">🔊 SOUND ON</button>
-      </div>
+      <img class="retro-tv-frame" src="./assets/retro_tv.png" alt="">
+      <button type="button" id="tvMuteBtn">🔊 SOUND ON</button>
+    </div>
+    <div class="retro-tv tv-tl">
+      <div class="retro-tv-screen"><canvas class="tv-mirror" width="320" height="216"></canvas></div>
+      <img class="retro-tv-frame" src="./assets/retro_tv.png" alt="">
+    </div>
+    <div class="retro-tv tv-tr">
+      <div class="retro-tv-screen"><canvas class="tv-mirror" width="320" height="216"></canvas></div>
+      <img class="retro-tv-frame" src="./assets/retro_tv.png" alt="">
+    </div>
+    <div class="retro-tv tv-br">
+      <div class="retro-tv-screen"><canvas class="tv-mirror" width="320" height="216"></canvas></div>
+      <img class="retro-tv-frame" src="./assets/retro_tv.png" alt="">
     </div>
 
     <!-- Author Byline -->
@@ -525,6 +598,14 @@ loadAssets(enterMenu);
 
 const tvVideo=$('menuTvVideo');
 const tvMuteBtn=$('tvMuteBtn');
+const tvMirrorCtxs=[...document.querySelectorAll('.tv-mirror')].map(c=>c.getContext('2d'));
+function syncTvMirrors(){
+  if(state!=='menu'||!tvVideo||tvVideo.paused||tvVideo.readyState<2)return;
+  for(let i=0;i<tvMirrorCtxs.length;i++){
+    const c=tvMirrorCtxs[i];
+    if(c)c.drawImage(tvVideo,0,0,c.canvas.width,c.canvas.height);
+  }
+}
 let tvUserMuted=false;
 function syncTvBtn(){
   if(!tvMuteBtn||!tvVideo)return;
@@ -642,7 +723,48 @@ const sfx={
     }
   },
   playHit(){this.playMain(83,1.48);},
-  playMiss(){this.playMain(85,1.49);}
+  playMiss(){this.playMain(85,1.49);},
+  playAk47(){
+    if(!ac||ac.state!=='running')return;
+    try{
+      const now=ac.currentTime;
+      const len=Math.floor(ac.sampleRate*0.075);
+      const buf=ac.createBuffer(1,len,ac.sampleRate);
+      const d=buf.getChannelData(0);
+      for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(len*0.28));
+      const src=ac.createBufferSource();src.buffer=buf;
+      const flt=ac.createBiquadFilter();flt.type='bandpass';flt.frequency.value=1200;flt.Q.value=0.9;
+      const g=ac.createGain();g.gain.setValueAtTime(0.45,now);g.gain.exponentialRampToValueAtTime(0.01,now+0.075);
+      src.connect(flt);flt.connect(g);g.connect(ac.destination);src.start(now);
+      const osc=ac.createOscillator();osc.type='triangle';
+      osc.frequency.setValueAtTime(160,now);osc.frequency.exponentialRampToValueAtTime(48,now+0.06);
+      const og=ac.createGain();og.gain.setValueAtTime(0.32,now);og.gain.exponentialRampToValueAtTime(0.01,now+0.06);
+      osc.connect(og);og.connect(ac.destination);osc.start(now);osc.stop(now+0.065);
+    }catch(e){}
+  },
+  playFreeze(){
+    if(!ac||ac.state!=='running')return;
+    try{
+      const now=ac.currentTime;
+      [587,880,1318].forEach((freq,idx)=>{
+        const osc=ac.createOscillator();osc.type='sine';
+        osc.frequency.setValueAtTime(freq,now+idx*0.04);
+        const g=ac.createGain();g.gain.setValueAtTime(0.18,now+idx*0.04);
+        g.gain.exponentialRampToValueAtTime(0.005,now+idx*0.04+0.35);
+        osc.connect(g);g.connect(ac.destination);osc.start(now+idx*0.04);osc.stop(now+idx*0.04+0.36);
+      });
+    }catch(e){}
+  },
+  playCageSnap(){
+    if(!ac||ac.state!=='running')return;
+    try{
+      const now=ac.currentTime;
+      const osc=ac.createOscillator();osc.type='square';
+      osc.frequency.setValueAtTime(340,now);osc.frequency.exponentialRampToValueAtTime(140,now+0.12);
+      const g=ac.createGain();g.gain.setValueAtTime(0.22,now);g.gain.exponentialRampToValueAtTime(0.005,now+0.13);
+      osc.connect(g);g.connect(ac.destination);osc.start(now);osc.stop(now+0.14);
+    }catch(e){}
+  }
 };
 
 function getGameClock(){
@@ -677,8 +799,83 @@ function setHud(v){
   pauseBtn.classList.toggle('on',v);
   const fsBtn = $('fsBtn');
   if(fsBtn) fsBtn.classList.toggle('on',v);
+  const pd = $('powerDock');
+  if(pd) pd.classList.toggle('on',v);
   const mc=$('menuCursor');
   if(mc&&v)mc.style.display='none';
+}
+
+// Power-Up System State
+const pwCageBtn=$('pwCage'), pwFreezeBtn=$('pwFreeze'), pwAk47Btn=$('pwAk47');
+const pwCageBadge=$('pwCageBadge'), pwFreezeBadge=$('pwFreezeBadge'), pwAk47Badge=$('pwAk47Badge');
+let cageArmed=false, cageProj=null, cageTrap={active:false,timer:0};
+let freezeTimer=0;
+let ak47Timer=0, ak47Cooldown=0, muzzleFlashT=0, akRecoil=0;
+let bullets=[];
+let spaceHeld=false;
+
+function resetPowerUps(){
+  cageArmed=false; cageProj=null; cageTrap={active:false,timer:0};
+  freezeTimer=0;
+  ak47Timer=0; ak47Cooldown=0; muzzleFlashT=0; akRecoil=0;
+  bullets=[]; spaceHeld=false;
+  syncPowerUI();
+}
+
+function syncPowerUI(){
+  if(!pwCageBtn)return;
+  const cageBusy=cageArmed||!!cageProj||cageTrap.active;
+  pwCageBtn.classList.toggle('active',cageBusy);
+  pwCageBtn.classList.toggle('has-badge',cageBusy);
+  if(cageTrap.active) pwCageBadge.textContent=Math.ceil(cageTrap.timer)+'s';
+  else if(cageProj) pwCageBadge.textContent='CATCH!';
+  else pwCageBadge.textContent='READY';
+
+  const frzOn=freezeTimer>0;
+  pwFreezeBtn.classList.toggle('active',frzOn);
+  pwFreezeBtn.classList.toggle('has-badge',frzOn);
+  pwFreezeBadge.textContent=Math.ceil(freezeTimer)+'s';
+
+  const akOn=ak47Timer>0;
+  pwAk47Btn.classList.toggle('active',akOn);
+  pwAk47Btn.classList.toggle('has-badge',akOn);
+  pwAk47Badge.textContent=Math.ceil(ak47Timer)+'s';
+}
+
+if(pwCageBtn){
+  pwCageBtn.addEventListener('pointerdown',e=>e.stopPropagation());
+  pwCageBtn.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(state!=='playing'||cageArmed||cageProj||cageTrap.active)return;
+    sfx.unlock();
+    cageArmed=true;
+    pops.push({x:O.x,y:O.y-120,t:0,txt:'CAGE READY!'});
+    syncPowerUI();
+  });
+}
+if(pwFreezeBtn){
+  pwFreezeBtn.addEventListener('pointerdown',e=>e.stopPropagation());
+  pwFreezeBtn.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(state!=='playing'||freezeTimer>0)return;
+    sfx.unlock();
+    freezeTimer=8.0;
+    sfx.playFreeze();
+    pops.push({x:virtW/2,y:virtH*0.32,t:0,txt:'❄️ FROZEN!'});
+    syncPowerUI();
+  });
+}
+if(pwAk47Btn){
+  pwAk47Btn.addEventListener('pointerdown',e=>e.stopPropagation());
+  pwAk47Btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(state!=='playing'||ak47Timer>0)return;
+    sfx.unlock();
+    ak47Timer=10.0;
+    ak47Cooldown=0;
+    pops.push({x:O.x,y:O.y-120,t:0,txt:'AKKA-47 READY!'});
+    syncPowerUI();
+  });
 }
 
 function updateLayout(){
@@ -805,6 +1002,8 @@ $('btnMaroga').onclick = () => {
 function killEnemy(){
   sfx.stopMachar();
   burst(enemy.x,enemy.y);
+  cageProj=null;
+  if(cageTrap.active){cageTrap.active=false;cageTrap.timer=0;}
   score++;
   try{localStorage.setItem('hitmachar_total',score)}catch(e){}
 
@@ -812,6 +1011,7 @@ function killEnemy(){
   shake=12;
   sfx.playHit();
   enemy=null;
+  syncPowerUI();
 
   if (score % 15 === 0 && score > 0) {
     showMafiPopup();
@@ -820,8 +1020,37 @@ function killEnemy(){
   }
 }
 
+function spawnAk47Bullet(){
+  if(state!=='playing')return;
+  bedMode='fire';bedFireT=0;
+  const d=aimDir();
+  const spread=(Math.random()-0.5)*0.055;
+  const cs=Math.cos(spread),sn=Math.sin(spread);
+  const dx=d.x*cs-d.y*sn, dy=d.x*sn+d.y*cs;
+  const muzzleDist=135;
+  const sx=O.x+dx*muzzleDist, sy=O.y+dy*muzzleDist;
+  const spd=2800;
+  bullets.push({x:sx,y:sy,px:sx,py:sy,vx:dx*spd,vy:dy*spd,life:0});
+  muzzleFlashT=0.06;
+  akRecoil=18;
+  shake=Math.max(shake,3.5);
+  sfx.playAk47();
+}
+
 function fire(){
   if(state!=='playing')return;
+  if(cageArmed&&enemy&&enemy.x>-enemy.size*0.6&&enemy.x<virtW+enemy.size*0.6){
+    cageArmed=false;
+    cageProj={sx:O.x,sy:O.y,x:O.x,y:O.y,t:0,dur:0.24};
+    bedMode='fire';bedFireT=0;
+    sfx.playCageSnap();
+    syncPowerUI();
+    return;
+  }
+  if(ak47Timer>0){
+    if(ak47Cooldown<=0){spawnAk47Bullet();ak47Cooldown=0.095;}
+    return;
+  }
   bedMode='fire';bedFireT=0;
   const d=aimDir(),end=rayEnd(d);
   let hit=null;
@@ -854,6 +1083,7 @@ function goMenu(){
   pauseOv.classList.add('hidden');
   sfx.stopMachar();
   enemy=null;lasers=[];parts=[];waves=[];pops=[];aiming=false;
+  resetPowerUps();
   menuOv.classList.remove('hidden');setHud(false);state='menu';
   sfx.resume();
   startMenuTv();
@@ -863,6 +1093,7 @@ function startGame(){
   stopMenuTv();
   sfx.unlock();
   sfx.stopMachar();
+  resetPowerUps();
   const nowClock=getGameClock();
   enemy=null;lasers=[];parts=[];waves=[];pops=[];
   spawnAt=nowClock+0.25;playStartClock=nowClock;shake=0;bedMode='idle';bedT=0;
@@ -970,8 +1201,9 @@ wrap.addEventListener('pointerleave', e => {
 
 wrap.addEventListener('pointerdown', e => {
   sfx.unlock();
-  if(state!=='playing'||e.target.closest('button'))return;
+  if(state!=='playing'||e.target.closest('button')||e.target.closest('#powerDock'))return;
   aiming=true;pid=e.pointerId;setAim(e);
+  if(ak47Timer>0&&ak47Cooldown<=0){spawnAk47Bullet();ak47Cooldown=0.095;}
 });
 
 window.addEventListener('pointermove', e => {
@@ -996,7 +1228,7 @@ window.addEventListener('pointermove', e => {
 window.addEventListener('pointerup', e => {
   if(aiming && (e.pointerId === pid || e.pointerType === 'mouse')) {
     aiming=false;
-    fire();
+    if(ak47Timer<=0)fire();
   }
 });
 
@@ -1028,6 +1260,7 @@ window.addEventListener('keydown', e => {
       enterFullscreen();
       startGame();
     } else if (state === 'playing') {
+      spaceHeld=true;
       fire();
     } else if (state === 'paused') {
       resumeGame();
@@ -1039,11 +1272,16 @@ window.addEventListener('keydown', e => {
     if (state === 'paused') goMenu();
   }
 });
+window.addEventListener('keyup', e => {
+  if (e.code === 'Space' || e.code === 'Enter') spaceHeld=false;
+});
 
 function update(dt){
   if(state!=='playing')return;
   const nowClock=getGameClock();
-  time+=dt;
+  const frozen=freezeTimer>0;
+  const trapped=cageTrap.active&&!!enemy;
+  if(!frozen)time+=dt;
   if(bedMode==='idle')bedT+=dt;else bedFireT+=dt;
   shake=Math.max(0,shake-dt*45);
   lasers=lasers.filter(l=>(l.t+=dt)<l.dur);
@@ -1054,39 +1292,111 @@ function update(dt){
     return p.life<p.max&&p.y<virtH+80;
   });
 
+  if(freezeTimer>0){
+    freezeTimer=Math.max(0,freezeTimer-dt);
+    if(freezeTimer===0)pops.push({x:virtW/2,y:virtH*0.32,t:0,txt:'THAWED!'});
+  }
+
+  if(cageProj){
+    if(!enemy){cageProj=null;}
+    else{
+      cageProj.t+=dt;
+      const k=Math.min(1,cageProj.t/cageProj.dur);
+      const ease=1-Math.pow(1-k,2);
+      cageProj.x=cageProj.sx+(enemy.x-cageProj.sx)*ease;
+      cageProj.y=cageProj.sy+(enemy.y-cageProj.sy)*ease;
+      if(k>=1){
+        cageProj=null;
+        cageTrap={active:true,timer:15.0};
+        waves.push({x:enemy.x,y:enemy.y,t:0,dur:0.35});
+        pops.push({x:enemy.x,y:enemy.y-80,t:0,txt:'TRAPPED! 15s'});
+        sfx.playCageSnap();
+      }
+    }
+  }
+
+  if(cageTrap.active){
+    if(!enemy){cageTrap.active=false;cageTrap.timer=0;}
+    else{
+      cageTrap.timer-=dt;
+      if(cageTrap.timer<=0){
+        cageTrap.active=false;cageTrap.timer=0;
+        pops.push({x:enemy.x,y:enemy.y-80,t:0,txt:'ESCAPED!'});
+      }
+    }
+  }
+
+  if(ak47Timer>0){
+    ak47Timer=Math.max(0,ak47Timer-dt);
+    ak47Cooldown=Math.max(0,ak47Cooldown-dt);
+    muzzleFlashT=Math.max(0,muzzleFlashT-dt);
+    akRecoil=Math.max(0,akRecoil-dt*120);
+    if((aiming||spaceHeld)&&ak47Cooldown<=0){
+      spawnAk47Bullet();
+      ak47Cooldown=0.095;
+    }
+  }else{
+    muzzleFlashT=Math.max(0,muzzleFlashT-dt);
+    akRecoil=Math.max(0,akRecoil-dt*120);
+  }
+
+  bullets=bullets.filter(b=>{
+    b.px=b.x;b.py=b.y;
+    b.x+=b.vx*dt;b.y+=b.vy*dt;
+    b.life+=dt;
+    if(enemy&&enemy.x>-enemy.size*0.3&&enemy.x<virtW+enemy.size*0.3){
+      const sx=b.x-b.px,sy=b.y-b.py;
+      const sl2=sx*sx+sy*sy;
+      let u=sl2>0?((enemy.x-b.px)*sx+(enemy.y-b.py)*sy)/sl2:0;
+      u=Math.max(0,Math.min(1,u));
+      const hx=b.px+sx*u,hy=b.py+sy*u;
+      if(Math.hypot(enemy.x-hx,enemy.y-hy)<enemy.hitR){
+        killEnemy();
+        return false;
+      }
+    }
+    return b.life<1.5&&b.x>-100&&b.x<virtW+100&&b.y>-100&&b.y<virtH+100;
+  });
+
   if(enemy){
-    let cfg=PASS_CFG[enemy.leg];
-    let elapsed=nowClock-enemy.legStartClock;
-
-    while(elapsed>=cfg.dur){
-      const nextLeg=(enemy.leg+1)%2;
-      const nextStart=enemy.legStartClock+cfg.dur;
-      startEnemyPass(enemy,nextLeg,nextStart);
-      cfg=PASS_CFG[enemy.leg];
-      elapsed=nowClock-enemy.legStartClock;
-    }
-
-    const startX=cfg.dir===1?enemy.offLeftX:enemy.offRightX;
-    const endX=cfg.dir===1?enemy.offRightX:enemy.offLeftX;
-    const spdMult=SPEED_CFG[speedMode]||1.0;
-    const moveDur=(cfg.moveEnd-cfg.moveStart)/spdMult;
-
-    if(elapsed<cfg.moveStart){
-      enemy.x=startX;
-    }else if(elapsed<=cfg.moveStart+moveDur){
-      const prog=(elapsed-cfg.moveStart)/moveDur;
-      enemy.x=startX+(endX-startX)*prog;
+    if(frozen||trapped){
+      enemy.legStartClock+=dt;
+      if(frozen)enemy.animStartClock+=dt;
     }else{
-      enemy.x=endX;
-    }
+      let cfg=PASS_CFG[enemy.leg];
+      let elapsed=nowClock-enemy.legStartClock;
 
-    const bobT=time*Math.sqrt(spdMult);
-    enemy.y=enemy.baseY
-      +Math.sin(bobT*enemy.freq+enemy.phase)*enemy.amp
-      +Math.sin(bobT*enemy.freq2+enemy.phase2)*enemy.amp2;
+      while(elapsed>=cfg.dur){
+        const nextLeg=(enemy.leg+1)%2;
+        const nextStart=enemy.legStartClock+cfg.dur;
+        startEnemyPass(enemy,nextLeg,nextStart);
+        cfg=PASS_CFG[enemy.leg];
+        elapsed=nowClock-enemy.legStartClock;
+      }
+
+      const startX=cfg.dir===1?enemy.offLeftX:enemy.offRightX;
+      const endX=cfg.dir===1?enemy.offRightX:enemy.offLeftX;
+      const spdMult=SPEED_CFG[speedMode]||1.0;
+      const moveDur=(cfg.moveEnd-cfg.moveStart)/spdMult;
+
+      if(elapsed<cfg.moveStart){
+        enemy.x=startX;
+      }else if(elapsed<=cfg.moveStart+moveDur){
+        const prog=(elapsed-cfg.moveStart)/moveDur;
+        enemy.x=startX+(endX-startX)*prog;
+      }else{
+        enemy.x=endX;
+      }
+
+      const bobT=time*Math.sqrt(spdMult);
+      enemy.y=enemy.baseY
+        +Math.sin(bobT*enemy.freq+enemy.phase)*enemy.amp
+        +Math.sin(bobT*enemy.freq2+enemy.phase2)*enemy.amp2;
+    }
   }else if(nowClock>=spawnAt){
     spawnEnemy(nowClock);
   }
+  syncPowerUI();
 }
 
 function draw(){
@@ -1206,6 +1516,106 @@ function draw(){
     }
   }
 
+  // Freeze Visual Effects
+  if(freezeTimer>0){
+    ctx.save();
+    ctx.strokeStyle='rgba(56,189,248,0.55)';
+    ctx.lineWidth=26;
+    ctx.strokeRect(0,0,virtW,virtH);
+    if(enemy){
+      const r=enemy.size*0.48;
+      ctx.translate(enemy.x,enemy.y);
+      ctx.fillStyle='rgba(56,189,248,0.22)';
+      ctx.strokeStyle='#38bdf8';
+      ctx.lineWidth=5;
+      ctx.beginPath();ctx.arc(0,0,r,0,6.283);ctx.fill();ctx.stroke();
+      for(let i=0;i<6;i++){
+        const a=i*Math.PI/3;
+        ctx.beginPath();ctx.moveTo(Math.cos(a)*(r-10),Math.sin(a)*(r-10));
+        ctx.lineTo(Math.cos(a)*(r+16),Math.sin(a)*(r+16));ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  // Cage Catch Visual Effects (flying cage or trapped 15s countdown)
+  function drawCartoonCage(cx,cy,sz){
+    ctx.save();
+    ctx.translate(cx,cy);
+    const hw=sz*0.52, hh=sz*0.52;
+    ctx.fillStyle='rgba(148,163,184,0.18)';
+    ctx.beginPath();ctx.arc(0,-hh*0.2,hw,Math.PI,0);ctx.lineTo(hw,hh*0.75);ctx.lineTo(-hw,hh*0.75);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#111';ctx.lineWidth=10;ctx.stroke();
+    ctx.strokeStyle='#cbd5e1';ctx.lineWidth=5;ctx.stroke();
+    for(let i=-2;i<=2;i++){
+      const bx=i*(hw*0.38);
+      ctx.strokeStyle='#111';ctx.lineWidth=9;
+      ctx.beginPath();ctx.moveTo(bx,-hh*0.65);ctx.lineTo(bx,hh*0.75);ctx.stroke();
+      ctx.strokeStyle='#e2e8f0';ctx.lineWidth=4;
+      ctx.beginPath();ctx.moveTo(bx,-hh*0.65);ctx.lineTo(bx,hh*0.75);ctx.stroke();
+    }
+    ctx.fillStyle='#64748b';ctx.strokeStyle='#111';ctx.lineWidth=6;
+    ctx.fillRect(-hw-8,hh*0.65,(hw+8)*2,22);ctx.strokeRect(-hw-8,hh*0.65,(hw+8)*2,22);
+    ctx.beginPath();ctx.arc(0,-hh*0.82,16,0,6.283);ctx.strokeStyle='#111';ctx.lineWidth=8;ctx.stroke();
+    ctx.strokeStyle='#e2e8f0';ctx.lineWidth=4;ctx.stroke();
+    ctx.restore();
+  }
+  if(cageProj){
+    drawCartoonCage(cageProj.x,cageProj.y,200);
+  }else if(cageTrap.active&&enemy){
+    drawCartoonCage(enemy.x,enemy.y,enemy.size*0.95);
+    ctx.save();
+    const ty=enemy.y-enemy.size*0.65;
+    const bw2=170,bh2=20,pctT=Math.max(0,cageTrap.timer/15);
+    ctx.fillStyle='#111';ctx.fillRect(enemy.x-bw2/2-4,ty+14,bw2+8,bh2+8);
+    ctx.fillStyle=cageTrap.timer<=4?'#ff3b30':'#ffd23f';
+    ctx.fillRect(enemy.x-bw2/2,ty+18,bw2*pctT,bh2);
+    ctx.font='700 44px "Bangers",sans-serif';ctx.textAlign='center';
+    ctx.lineWidth=8;ctx.strokeStyle='#111';
+    const lbl='🔒 '+cageTrap.timer.toFixed(1)+'s';
+    ctx.strokeText(lbl,enemy.x,ty);
+    ctx.fillStyle=cageTrap.timer<=4?'#ff3b30':'#ffd23f';
+    ctx.fillText(lbl,enemy.x,ty);
+    ctx.restore();
+  }
+
+  // AK-47 Bullets
+  for(const b of bullets){
+    ctx.save();
+    ctx.strokeStyle='rgba(255,210,63,0.55)';ctx.lineWidth=14;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(b.px,b.py);ctx.lineTo(b.x,b.y);ctx.stroke();
+    ctx.strokeStyle='#fff';ctx.lineWidth=6;
+    ctx.beginPath();ctx.moveTo(b.px,b.py);ctx.lineTo(b.x,b.y);ctx.stroke();
+    ctx.restore();
+  }
+
+  // AK-47 Rifle + Muzzle Flash at origin
+  if(ak47Timer>0){
+    const d=aimDir(), ang=Math.atan2(d.y,d.x);
+    ctx.save();
+    ctx.translate(O.x-d.x*akRecoil, O.y-d.y*akRecoil);
+    ctx.rotate(ang);
+    if(d.x<0)ctx.scale(1,-1);
+    // Stock & grip (wood)
+    ctx.fillStyle='#9a3412';ctx.strokeStyle='#111';ctx.lineWidth=5;
+    ctx.beginPath();ctx.moveTo(-55,-8);ctx.lineTo(-10,-12);ctx.lineTo(-10,12);ctx.lineTo(-60,22);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillRect(6,8,16,32);ctx.strokeRect(6,8,16,32);
+    // Magazine (curved dark)
+    ctx.fillStyle='#334155';
+    ctx.beginPath();ctx.moveTo(35,10);ctx.quadraticCurveTo(50,36,64,50);ctx.lineTo(44,54);ctx.quadraticCurveTo(32,38,20,10);ctx.closePath();ctx.fill();ctx.stroke();
+    // Receiver & barrel
+    ctx.fillStyle='#1e293b';ctx.fillRect(-12,-14,76,24);ctx.strokeRect(-12,-14,76,24);
+    ctx.fillStyle='#c2410c';ctx.fillRect(64,-12,34,20);ctx.strokeRect(64,-12,34,20);
+    ctx.fillStyle='#0f172a';ctx.fillRect(98,-7,40,9);ctx.strokeRect(98,-7,40,9);
+    // Muzzle flash
+    if(muzzleFlashT>0){
+      ctx.fillStyle='#ffd23f';ctx.beginPath();
+      ctx.moveTo(138,-3);ctx.lineTo(175,-24);ctx.lineTo(162,-6);ctx.lineTo(192,-2);ctx.lineTo(162,4);ctx.lineTo(175,22);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(146,-2,11,0,6.283);ctx.fill();
+    }
+    ctx.restore();
+  }
+
   for(const w of waves){
     const k=w.t/w.dur,r=20+k*250;
     ctx.strokeStyle='rgba(255,180,60,'+(1-k)+')';ctx.lineWidth=14*(1-k)+2;
@@ -1269,6 +1679,7 @@ function loop(ts){
   const dt=Math.min(0.05,(ts-last)/1000);last=ts;
   if(imgs.bed&&!bw&&imgs.bed.width){bw=imgs.bed.width/4;bh=imgs.bed.height/4;}
   if(imgs.enemy&&!ew&&imgs.enemy.width){ew=imgs.enemy.width/4;eh=imgs.enemy.height/4;}
+  syncTvMirrors();
   update(dt);draw();
   requestAnimationFrame(loop);
 }
