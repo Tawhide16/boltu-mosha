@@ -1539,24 +1539,26 @@ function draw(){
     }
   }
 
-  // Freeze Visual Effects (show mosquito inside the cage + icy border & timer)
+  // Freeze Visual Effects
   if(freezeTimer>0){
     ctx.save();
     ctx.strokeStyle='rgba(56,189,248,0.55)';
     ctx.lineWidth=26;
     ctx.strokeRect(0,0,virtW,virtH);
-    ctx.restore();
-    if(enemy&&!cageTrap.active){
-      drawCartoonCage(enemy.x,enemy.y,enemy.size*1.18);
-      ctx.save();
-      ctx.font='700 42px "Bangers",sans-serif';ctx.textAlign='center';
-      ctx.lineWidth=8;ctx.strokeStyle='#111';
-      const fl='❄️ '+Math.ceil(freezeTimer)+'s';
-      ctx.strokeText(fl,enemy.x,enemy.y-enemy.size*0.64);
-      ctx.fillStyle='#38bdf8';
-      ctx.fillText(fl,enemy.x,enemy.y-enemy.size*0.64);
-      ctx.restore();
+    if(enemy){
+      const r=enemy.size*0.48;
+      ctx.translate(enemy.x,enemy.y);
+      ctx.fillStyle='rgba(56,189,248,0.22)';
+      ctx.strokeStyle='#38bdf8';
+      ctx.lineWidth=5;
+      ctx.beginPath();ctx.arc(0,0,r,0,6.283);ctx.fill();ctx.stroke();
+      for(let i=0;i<6;i++){
+        const a=i*Math.PI/3;
+        ctx.beginPath();ctx.moveTo(Math.cos(a)*(r-10),Math.sin(a)*(r-10));
+        ctx.lineTo(Math.cos(a)*(r+16),Math.sin(a)*(r+16));ctx.stroke();
+      }
     }
+    ctx.restore();
   }
 
 let cageSprite=null;
